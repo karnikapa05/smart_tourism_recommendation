@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 style="font-size:32px; margin-bottom:20px;">Plan Your Trip 📅</h2>
+<div style="
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+    margin-bottom:30px;
+">
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div style="margin-bottom:15px;">
+            <label style="font-size:18px;">Destination</label>
+            <input type="text" name="place" class="form-control" placeholder="Enter place">
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label style="font-size:18px;">Number of Days</label>
+            <input type="number" name="days" class="form-control" placeholder="Enter days">
+        </div>
+
+        <button style="
+            background:#28a745;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            border-radius:6px;
+            font-size:16px;
+        ">
+            Generate Plan
+        </button>
+    </form>
+</div>
+{% if plan %}
+<div style="
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+">
+
+    <h3 style="margin-bottom:15px;">Your Itinerary 🗺️</h3>
+
+    <ul style="font-size:18px;">
+        {% for p in plan %}
+        <li style="margin:10px 0;">{{ p }}</li>
+        {% endfor %}
+    </ul>
+
+</div>
+{% endif %}
+
+{% endblock %}
